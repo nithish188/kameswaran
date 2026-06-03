@@ -1,32 +1,4 @@
 document.addEventListener('DOMContentLoaded', () => {
-    // ── Theme Toggle ──────────────────────────────────────────
-    const html        = document.documentElement;
-    const toggleBtn   = document.getElementById('theme-toggle');
-    const toggleIcon  = document.getElementById('toggle-icon');
-    const toggleLabel = document.getElementById('toggle-label');
-
-    const applyTheme = (theme) => {
-        html.setAttribute('data-theme', theme);
-        localStorage.setItem('theme', theme);
-        if (theme === 'dark') {
-            toggleIcon.className  = 'ph ph-moon toggle-icon';
-            toggleLabel.textContent = 'Dark';
-        } else {
-            toggleIcon.className  = 'ph ph-sun toggle-icon';
-            toggleLabel.textContent = 'Light';
-        }
-    };
-
-    // Restore saved preference (default: light)
-    const savedTheme = localStorage.getItem('theme') || 'light';
-    applyTheme(savedTheme);
-
-    toggleBtn.addEventListener('click', () => {
-        const current = html.getAttribute('data-theme');
-        applyTheme(current === 'dark' ? 'light' : 'dark');
-    });
-    // ─────────────────────────────────────────────────────────
-
     // Navbar scroll effect
     const navbar = document.querySelector('.navbar');
     
