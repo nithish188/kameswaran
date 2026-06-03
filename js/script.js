@@ -1,21 +1,32 @@
 document.addEventListener('DOMContentLoaded', () => {
-    // --- Theme Toggle ---
-    const themeToggle = document.getElementById('themeToggle');
-    const html = document.documentElement;
+    // ── Theme Toggle ──────────────────────────────────────────
+    const html        = document.documentElement;
+    const toggleBtn   = document.getElementById('theme-toggle');
+    const toggleIcon  = document.getElementById('toggle-icon');
+    const toggleLabel = document.getElementById('toggle-label');
 
-    // Apply saved theme (also handled inline before paint, this syncs the button state)
+    const applyTheme = (theme) => {
+        html.setAttribute('data-theme', theme);
+        localStorage.setItem('theme', theme);
+        if (theme === 'dark') {
+            toggleIcon.className  = 'ph ph-moon toggle-icon';
+            toggleLabel.textContent = 'Dark';
+        } else {
+            toggleIcon.className  = 'ph ph-sun toggle-icon';
+            toggleLabel.textContent = 'Light';
+        }
+    };
+
+    // Restore saved preference (default: light)
     const savedTheme = localStorage.getItem('theme') || 'light';
-    html.setAttribute('data-theme', savedTheme);
+    applyTheme(savedTheme);
 
-    if (themeToggle) {
-        themeToggle.addEventListener('click', () => {
-            const current = html.getAttribute('data-theme');
-            const next = current === 'dark' ? 'light' : 'dark';
-            html.setAttribute('data-theme', next);
-            localStorage.setItem('theme', next);
-        });
-    }
-    // --- End Theme Toggle ---
+    toggleBtn.addEventListener('click', () => {
+        const current = html.getAttribute('data-theme');
+        applyTheme(current === 'dark' ? 'light' : 'dark');
+    });
+    // ─────────────────────────────────────────────────────────
+
     // Navbar scroll effect
     const navbar = document.querySelector('.navbar');
     

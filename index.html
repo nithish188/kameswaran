@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en">
 
 <head>
     <meta charset="UTF-8">
@@ -19,16 +19,6 @@
 
     <!-- Custom CSS -->
     <link rel="stylesheet" href="css/style.css">
-    <style>
-        html { transition: background-color 0.4s ease, color 0.4s ease; }
-    </style>
-    <!-- Saved theme before paint to avoid flash -->
-    <script>
-        (function() {
-            var t = localStorage.getItem('theme') || 'light';
-            document.documentElement.setAttribute('data-theme', t);
-        })();
-    </script>
 </head>
 
 <body>
@@ -48,15 +38,12 @@
                 <li><a href="#teaching">Teaching</a></li>
                 <li><a href="#contact" class="btn-primary-sm">Get in Touch</a></li>
             </ul>
-            <div class="nav-right">
-                <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
-                    <i class="ph-fill ph-sun theme-icon-sun"></i>
-                    <i class="ph-fill ph-moon theme-icon-moon"></i>
-                    <div class="theme-toggle-thumb"></div>
-                </button>
-                <div class="mobile-menu-btn">
-                    <i class="ph ph-list"></i>
-                </div>
+            <button id="theme-toggle" class="theme-toggle" aria-label="Toggle theme">
+                <i class="ph ph-sun toggle-icon" id="toggle-icon"></i>
+                <span id="toggle-label">Light</span>
+            </button>
+            <div class="mobile-menu-btn">
+                <i class="ph ph-list"></i>
             </div>
         </div>
     </nav>
